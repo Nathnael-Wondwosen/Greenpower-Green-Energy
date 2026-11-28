@@ -4,6 +4,7 @@ import Image from "next/image";
 import {
   ArrowRight,
   Award,
+  CheckCircle2,
   Compass,
   Droplets,
   Globe2,
@@ -117,7 +118,7 @@ export default function AboutPage() {
               Built on Agricultural Depth, Technical Discipline &amp; Long-Term
               Global Trade
             </h2>
-            <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
+            <p className="text-sm leading-relaxed text-slate-700 sm:text-justify sm:text-base">
               Headquartered in Kazanchis, Addis Ababa,{" "}
               <strong>{COMPANY.legalName}</strong> operates with an integrated
               structure designed for international buyers who demand reliability
@@ -131,7 +132,7 @@ export default function AboutPage() {
               pepper and spices, frankincense and natural gums, and fresh
               produce, cut flowers and plant seeds.
             </p>
-            <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
+            <p className="text-sm leading-relaxed text-slate-700 sm:text-justify sm:text-base">
               Alongside our export operations, our import division sources
               industrial, agricultural and construction machinery, electrical
               equipment and appliances, and metal and non-metal construction
@@ -140,6 +141,31 @@ export default function AboutPage() {
               strength reflects an organization with deep operational roots,
               compliant logistics, and a commitment to long-term partnerships.
             </p>
+
+            {/* Organized Service List */}
+            <div className="rounded-2xl border border-forest-900/10 bg-white p-5 shadow-sm sm:p-6">
+              <div className="text-xs font-bold uppercase tracking-widest text-gold-600">
+                Core Business Activities
+              </div>
+              <ul className="mt-3.5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                {[
+                  "International Import & Export Trade",
+                  "Process & Export All Types of Oilseeds",
+                  "Process & Export Pulses & Spices",
+                  "Export Frankincense, Coffee & Natural Gums",
+                  "Import Electro-Mechanical Equipment (Solars & Water Pumps)",
+                  "Water Works, Pump Supply & Solarization Installation",
+                ].map((service) => (
+                  <li
+                    key={service}
+                    className="flex items-start gap-2.5 text-sm font-medium leading-snug text-forest-950"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
+                    <span>{service}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             {/* Quick Verified Office Strip */}
             <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-3">
@@ -187,22 +213,23 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Official Services Card Showcase */}
+          {/* Official Corporate Card Showcase */}
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-3xl border border-gold-500/35 bg-forest-950 p-4 shadow-xl">
-              <div className="relative aspect-[470/304] w-full overflow-hidden rounded-2xl border border-gold-400/20">
+              <div className="relative aspect-[1024/686] w-full overflow-hidden rounded-2xl bg-white ring-1 ring-gold-400/25">
                 <Image
-                  src="/images/services-card.webp"
-                  alt="Green Power Global Energy and Construction PLC — Official Services Card"
+                  src="/images/company-card.webp"
+                  alt="Green Power Global Energy and Construction PLC — Official Corporate Profile Card"
                   fill
-                  className="object-cover"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-contain"
                 />
               </div>
               <div className="mt-4 flex items-center justify-between px-2 pb-1 text-xs text-emerald-100/85">
                 <span className="font-semibold text-gold-300">
-                  Official Corporate Service Mandate
+                  {COMPANY.legalName}
                 </span>
-                <span>Import • Process • Export • Energy</span>
+                <span>Addis Ababa, Ethiopia</span>
               </div>
             </div>
           </div>
@@ -240,7 +267,7 @@ export default function AboutPage() {
               <h3 className="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
                 Our Vision
               </h3>
-              <p className="mt-4 text-base leading-relaxed text-emerald-100/90">
+              <p className="mt-4 text-base leading-relaxed text-emerald-100/90 sm:text-justify">
                 {COMPANY.vision}
               </p>
             </div>
@@ -255,7 +282,7 @@ export default function AboutPage() {
               <h3 className="mt-1 font-serif text-2xl font-bold text-forest-950 sm:text-3xl">
                 Our Mission
               </h3>
-              <p className="mt-4 text-base leading-relaxed text-slate-700">
+              <p className="mt-4 text-base leading-relaxed text-slate-700 sm:text-justify">
                 {COMPANY.mission}
               </p>
             </div>
@@ -282,7 +309,7 @@ export default function AboutPage() {
                         {value.title}
                       </h4>
                     </div>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-justify">
                       {value.description}
                     </p>
                   </div>
@@ -352,7 +379,7 @@ export default function AboutPage() {
                 <h3 className="mt-5 text-lg font-bold text-forest-950">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-justify">
                   {item.desc}
                 </p>
               </div>
