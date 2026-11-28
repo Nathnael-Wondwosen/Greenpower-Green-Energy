@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #071e16;
+  --color-forest-900: #0c2e22;
+  --color-forest-800: #124231;
+  --color-forest-700: #185741;
+  --color-forest-600: #227054;
+  --color-gold-600: #a67c25;
+  --color-gold-500: #c89b3c;
+  --color-gold-400: #ddb75e;
+  --color-gold-300: #e8cb85;
+  --color-gold-200: #f3e4bc;
+  --color-cream-50: #fcfbf7;
+  --color-cream-100: #f6f3ea;
+  --color-cream-200: #ebe4d3;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fcfbf7;
+  color: #111c18;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background: #ddb75e;
+  color: #071e16;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(52, 211, 153, 0);
+  }
+}
+
+@keyframes shimmer-text {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-image: linear-gradient(
+        to right,
+        rgba(200, 155, 60, 0.08) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(200, 155, 60, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-dot-pattern {
+    background-image: radial-gradient(
+      rgba(12, 46, 34, 0.09) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .bg-dot-pattern-light {
+    background-image: radial-gradient(
+      rgba(221, 183, 94, 0.14) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* Gold gradient headline text */
+  .text-gold-gradient {
+    background: linear-gradient(
+      100deg,
+      #c89b3c 0%,
+      #f3e4bc 25%,
+      #ddb75e 50%,
+      #f3e4bc 75%,
+      #c89b3c 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer-text 8s linear infinite;
+  }
+
+  /* Hairline gradient border (light surfaces) */
+  .gold-ring {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      linear-gradient(
+          135deg,
+          rgba(221, 183, 94, 0.75),
+          rgba(24, 87, 65, 0.18) 45%,
+          rgba(221, 183, 94, 0.6)
+        )
+        border-box;
+  }
+
+  /* Diagonal light sweep on hover */
+  .card-shine {
+    position: relative;
+    isolation: isolate;
+  }
+  .card-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 65%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .card-shine:hover::after {
+    transform: translateX(130%);
+  }
+
+  /* Soft lift used on content cards */
+  .card-lift {
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 0.3s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 24px 48px -18px rgba(7, 30, 22, 0.28),
+      0 0 0 1px rgba(221, 183, 94, 0.35);
+  }
+
+  .hero-kenburns {
+    animation: ken-burns 14s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  .animate-marquee {
+    animation: marquee 45s linear infinite;
+  }
+  .marquee-pause:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+
+  .pulse-dot {
+    animation: pulse-ring 2s ease-out infinite;
+  }
+
+  /* Scroll reveal (driven by <Reveal />) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.85s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* FAQ accordion marker */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero-kenburns,
+  .animate-fade-up,
+  .animate-float-slow,
+  .animate-marquee,
+  .pulse-dot,
+  .text-gold-gradient {
+    animation: none !important;
+  }
+  .card-lift,
+  .card-lift:hover {
+    transform: none !important;
+  }
+  .card-shine::after {
+    display: none;
+  }
+}

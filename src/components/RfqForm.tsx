@@ -1,0 +1,362 @@
+"use client";
+
+import React, { useState } from "react";
+import { CheckCircle2, Loader2, Mail, Send, MessageSquare } from "lucide-react";
+import { COMMODITIES } from "@/data/products";
+import { COMPANY } from "@/data/company";
+
+interface RfqFormProps {
+  defaultCommodity?: string;
+  compact?: boolean;
+}
+
+interface RfqSuccess {
+  referenceId: string;
+  summary: {
+    commodity: string;
+    quantityMt: string;
+    incoterm: string;
+    email: string;
+  };
+}
+
+export function RfqForm({
+  defaultCommodity = "Ethiopian Red Kidney Beans",
+  compact = false,
+}: RfqFormProps) {
+  const [form, setForm] = useState({
+    companyName: "",
+    contactName: "",
+    email: "",
+    phone: "",
+    country: "",
+    commodity: defaultCommodity,
+    quantityMt: "24 MT (1 x 20ft FCL)",
+    incoterm: "FOB Djibouti",
+    packaging: "50 kg PP Bags",
+    destinationPort: "",
+    notes: "",
+  });
+
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<RfqSuccess | null>(null);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/rfq", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Unable to submit inquiry.");
+      } else {
+        setResult(data);
+      }
+    } catch {
+      setError("Network error while sending inquiry. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const whatsappText = encodeURIComponent(
+    `Hello Green Power Export Team, I would like an export quotation for ${form.commodity} (${form.quantityMt}, ${form.incoterm}). Destination: ${form.destinationPort || "TBD"}.`
+  );
+
+  const mailSubject = encodeURIComponent(
+    `Trade Quotation Request: ${form.commodity} (${form.quantityMt})`
+  );
+  const mailBody = encodeURIComponent(
+    `Name: ${form.contactName}\nCompany: ${form.companyName || "-"}\nEmail: ${form.email}\nPhone: ${form.phone || "-"}\nTarget Item: ${form.commodity}\nVolume / Spec: ${form.quantityMt}\nIncoterms: ${form.incoterm}\nPackaging: ${form.packaging}\nDestination: ${form.destinationPort || "-"}\nNotes: ${form.notes || "-"}`
+  );
+
+  if (result) {
+    return (
+      <div className="rounded-2xl border border-emerald-200 bg-white p-8 shadow-sm">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-forest-800">
+          <CheckCircle2 className="h-7 w-7" />
+        </div>
+        <h3 className="mt-4 text-2xl font-bold text-forest-950">
+          Trade Inquiry Received
+        </h3>
+        <p className="mt-2 text-sm text-slate-600">
+          Reference{" "}
+          <span className="font-mono font-bold text-forest-900">
+            {result.referenceId}
+          </span>{" "}
+          has been logged for{" "}
+          <span className="font-semibold text-forest-900">
+            {result.summary.commodity}
+          </span>{" "}
+          ({result.summary.quantityMt} — {result.summary.incoterm}).
+        </p>
+        <p className="mt-2 text-sm text-slate-600">
+          Our Addis Ababa trade desk will respond to{" "}
+          <span className="font-semibold">{result.summary.email}</span> with
+          pricing, specs, and dispatch schedule.
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={`https://wa.me/${COMPANY.whatsapp}?text=${whatsappText}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-forest-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-forest-800"
+          >
+            <MessageSquare className="h-4 w-4 text-gold-400" />
+            Fast-Track via WhatsApp
+          </a>
+          <a
+            href={`mailto:${COMPANY.email}?subject=${mailSubject}&body=${mailBody}`}
+            className="inline-flex items-center gap-2 rounded-xl border border-forest-900/20 bg-cream-100 px-5 py-2.5 text-sm font-semibold text-forest-900 transition hover:bg-cream-200"
+          >
+            <Mail className="h-4 w-4 text-gold-600" />
+            Send Copy via Email App
+          </a>
+          <button
+            type="button"
+            onClick={() => setResult(null)}
+            className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-cream-100"
+          >
+            Submit Another Inquiry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8"
+    >
+      <div className="mb-6">
+        <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
+          Direct Buyer Desk
+        </span>
+        <h3 className="mt-1 text-2xl font-bold text-forest-950">
+          Request Export Quotation (RFQ)
+        </h3>
+        <p className="mt-1 text-sm text-slate-600">
+          Receive FOB Djibouti / CIF pricing, current crop purity certificates,
+          and container loading schedules.
+        </p>
+      </div>
+
+      {error && (
+        <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+          {error}
+        </div>
+      )}
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Your Name *
+          </label>
+          <input
+            type="text"
+            required
+            placeholder="Full name"
+            value={form.contactName}
+            onChange={(e) => setForm({ ...form, contactName: e.target.value })}
+            className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Company / Importer Name
+          </label>
+          <input
+            type="text"
+            placeholder="Company Ltd."
+            value={form.companyName}
+            onChange={(e) => setForm({ ...form, companyName: e.target.value })}
+            className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Business Email *
+          </label>
+          <input
+            type="email"
+            required
+            placeholder="buyer@company.com"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Phone / WhatsApp
+          </label>
+          <input
+            type="tel"
+            placeholder="+1 / +971 / +49 ..."
+            value={form.phone}
+            onChange={(e) => setForm({ ...form, phone: e.target.value })}
+            className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+          />
+        </div>
+
+        <div className="sm:col-span-2">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Target Commodity / Supply Line *
+          </label>
+          <select
+            value={form.commodity}
+            onChange={(e) => setForm({ ...form, commodity: e.target.value })}
+            className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm font-medium text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+          >
+            <optgroup label="Export Commodities (Flagship, Oilseeds & Specialty)">
+              {COMMODITIES.map((item) => (
+                <option key={item.slug} value={item.name}>
+                  {item.priorityBadge} — {item.name}
+                </option>
+              ))}
+              <option value="Sunflower & Safflower Seeds">
+                Oilseed — Sunflower &amp; Safflower Seeds
+              </option>
+            </optgroup>
+            <optgroup label="Import, Industrial & Engineering Supply">
+              <option value="Industrial, Agricultural & Construction Machinery">
+                Import — Industrial, Agricultural &amp; Construction Machinery
+              </option>
+              <option value="Electrical Equipment, Solar & Water Pumps">
+                Import — Electrical Equipment, Solar Systems &amp; Water Pumps
+              </option>
+              <option value="Construction Materials & Scrap">
+                Import — Metal &amp; Non-Metal Construction Materials
+              </option>
+              <option value="Solarization, Pump Installation & Water Works">
+                Engineering — Solarization, Pump Supply &amp; Water Works
+              </option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Order Volume (MT)
+          </label>
+          <input
+            type="text"
+            placeholder="e.g. 50 MT / 2 x 20ft FCL"
+            value={form.quantityMt}
+            onChange={(e) => setForm({ ...form, quantityMt: e.target.value })}
+            className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Incoterms
+          </label>
+          <select
+            value={form.incoterm}
+            onChange={(e) => setForm({ ...form, incoterm: e.target.value })}
+            className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+          >
+            <option value="FOB Djibouti">FOB Djibouti</option>
+            <option value="CIF Destination Port">CIF Destination Port</option>
+            <option value="CFR Destination Port">CFR Destination Port</option>
+          </select>
+        </div>
+
+        {!compact && (
+          <>
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+                Packaging Preference
+              </label>
+              <select
+                value={form.packaging}
+                onChange={(e) =>
+                  setForm({ ...form, packaging: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+              >
+                <option value="50 kg PP Bags">50 kg New PP Woven Bags</option>
+                <option value="25 kg PP Bags">25 kg New PP Woven Bags</option>
+                <option value="Jute Bags">Export Jute Bags</option>
+                <option value="Container Bulk Liner">
+                  Container Bulk Liner
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+                Destination Port &amp; Country
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Jebel Ali, UAE / Hamburg, Germany"
+                value={form.destinationPort}
+                onChange={(e) =>
+                  setForm({ ...form, destinationPort: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+              />
+            </div>
+          </>
+        )}
+
+        <div className="sm:col-span-2">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Specifications / Inspection Notes
+          </label>
+          <textarea
+            rows={compact ? 2 : 3}
+            placeholder="Share target purity %, SGS/Intertek inspection needs, or custom packaging details..."
+            value={form.notes}
+            onChange={(e) => setForm({ ...form, notes: e.target.value })}
+            className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+          />
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-forest-900 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-forest-800 disabled:opacity-60"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Sending Inquiry...
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4 text-gold-400" />
+              Submit Export Inquiry
+            </>
+          )}
+        </button>
+
+        <a
+          href={`https://wa.me/${COMPANY.whatsapp}?text=${whatsappText}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-forest-900/20 bg-cream-100 px-5 py-3.5 text-sm font-bold text-forest-900 transition hover:bg-cream-200"
+        >
+          <MessageSquare className="h-4 w-4 text-forest-700" />
+          WhatsApp Desk
+        </a>
+      </div>
+    </form>
+  );
+}
