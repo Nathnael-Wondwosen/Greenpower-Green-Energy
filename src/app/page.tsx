@@ -181,18 +181,21 @@ export default function HomePage() {
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
                     <Phone className="h-5 w-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <div className="text-xs font-bold uppercase tracking-wider text-gold-300">
                       Telephone / WhatsApp
                     </div>
-                    <div className="mt-1 flex flex-col gap-1 text-sm">
+                    <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
                       {COMPANY.phones.map((p) => (
                         <a
                           key={p.raw}
                           href={`tel:${p.raw}`}
-                          className="text-emerald-50/90 transition hover:text-gold-400"
+                          className="rounded-xl border border-white/10 bg-forest-950/50 px-3 py-2 text-sm text-emerald-50/90 transition hover:border-gold-400/50 hover:text-gold-300"
                         >
-                          {p.display}
+                          <span className="block text-[10px] font-bold uppercase tracking-wider text-gold-400/80">
+                            {p.primary ? "Primary" : "Alternative"}
+                          </span>
+                          <span className="font-semibold">{p.display}</span>
                         </a>
                       ))}
                     </div>
@@ -203,18 +206,23 @@ export default function HomePage() {
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
                     <Mail className="h-5 w-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <div className="text-xs font-bold uppercase tracking-wider text-gold-300">
                       Official Export Emails
                     </div>
-                    <div className="mt-1 flex flex-col gap-1 text-sm">
+                    <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
                       {COMPANY.emails.map((e) => (
                         <a
                           key={e.display}
                           href={`mailto:${e.display}`}
-                          className="text-emerald-50/90 transition hover:text-gold-400"
+                          className="rounded-xl border border-white/10 bg-forest-950/50 px-3 py-2 text-sm text-emerald-50/90 transition hover:border-gold-400/50 hover:text-gold-300"
                         >
-                          {e.display}
+                          <span className="block text-[10px] font-bold uppercase tracking-wider text-gold-400/80">
+                            {e.primary ? "Primary" : "Alternative"}
+                          </span>
+                          <span className="block truncate font-semibold">
+                            {e.display}
+                          </span>
                         </a>
                       ))}
                     </div>

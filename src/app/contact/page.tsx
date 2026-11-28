@@ -55,14 +55,19 @@ export default function ContactPage() {
               <h2 className="mt-3 text-base font-bold text-forest-950">
                 Direct Telephone Lines
               </h2>
-              <div className="mt-2 space-y-1.5">
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {COMPANY.phones.map((p) => (
                   <a
                     key={p.raw}
                     href={`tel:${p.raw}`}
-                    className="block text-sm font-semibold text-forest-900 hover:text-gold-600"
+                    className="rounded-xl border border-slate-200/80 bg-cream-50/70 px-3.5 py-2.5 transition hover:border-gold-500/50 hover:bg-white"
                   >
-                    {p.display}
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-gold-600">
+                      {p.primary ? "Primary Line" : "Alternative Line"}
+                    </span>
+                    <span className="mt-0.5 block text-sm font-semibold text-forest-900">
+                      {p.display}
+                    </span>
                   </a>
                 ))}
               </div>
@@ -82,14 +87,19 @@ export default function ContactPage() {
               <h2 className="mt-3 text-base font-bold text-forest-950">
                 Email &amp; Port Dispatch
               </h2>
-              <div className="mt-1.5 space-y-1">
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {COMPANY.emails.map((e) => (
                   <a
                     key={e.display}
                     href={`mailto:${e.display}`}
-                    className="block text-sm font-semibold text-forest-900 hover:text-gold-600"
+                    className="rounded-xl border border-slate-200/80 bg-cream-50/70 px-3.5 py-2.5 transition hover:border-gold-500/50 hover:bg-white"
                   >
-                    {e.display}
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-gold-600">
+                      {e.primary ? "Primary Email" : "Alternative Email"}
+                    </span>
+                    <span className="mt-0.5 block truncate text-sm font-semibold text-forest-900">
+                      {e.display}
+                    </span>
                   </a>
                 ))}
               </div>

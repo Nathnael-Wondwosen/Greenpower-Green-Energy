@@ -20,7 +20,7 @@ export function BrandLogo({
         className={`relative shrink-0 ${
           isLight
             ? "h-12 w-12 rounded-xl bg-white/95 p-1.5 shadow-sm ring-1 ring-gold-400/35"
-            : "h-11 w-11"
+            : "mr-1 h-11 w-11"
         }`}
       >
         <Image
@@ -29,7 +29,9 @@ export function BrandLogo({
           width={160}
           height={160}
           priority
-          className="h-full w-full object-contain"
+          className={`h-full w-full object-contain ${
+            isLight ? "" : "scale-[1.22] sm:scale-[1.28]"
+          }`}
         />
       </div>
 

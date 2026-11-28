@@ -16,23 +16,38 @@ export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
     const el = ref.current;
     if (!el) return;
 
-    if (!("IntersectionObserver" in window)) {
-      el.classList.add("is-visible");
+    const show = () => el.classList.add("is-visible");
+
+    const checkInView = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 80) {
+        show();
+        return true;
+      }
+      return false;
+    };
+
+    if (checkInView() || !("IntersectionObserver" in window)) {
+      show();
       return;
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.classList.add("is-visible");
+          show();
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "80px 0px 80px 0px" }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", checkInView, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", checkInView);
+    };
   }, []);
 
   return (

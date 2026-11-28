@@ -399,38 +399,53 @@ export default function ImportSupplyPage() {
                   </p>
                 </div>
                 <div className="space-y-3 lg:col-span-5">
-                  <a
-                    href={inquiryLinks("machinery / electrical / construction materials").mail}
-                    className="group flex items-center justify-between rounded-2xl bg-white/10 px-5 py-4 ring-1 ring-white/15 transition hover:bg-white/15"
-                  >
-                    <span className="flex items-center gap-3">
-                      <Mail className="h-5 w-5 text-gold-400" />
-                      <span>
-                        <span className="block text-xs text-emerald-100/60">Email</span>
-                        <span className="font-bold">{COMPANY.email}</span>
-                        <span className="block text-xs text-emerald-100/75">
-                          Alt: {COMPANY.alternativeEmail}
-                        </span>
-                      </span>
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-gold-400 transition group-hover:translate-x-1" />
-                  </a>
-                  <a
-                    href={`tel:${COMPANY.phones[0].raw}`}
-                    className="group flex items-center justify-between rounded-2xl bg-white/10 px-5 py-4 ring-1 ring-white/15 transition hover:bg-white/15"
-                  >
-                    <span className="flex items-center gap-3">
-                      <Phone className="h-5 w-5 text-gold-400" />
-                      <span>
-                        <span className="block text-xs text-emerald-100/60">Phone</span>
-                        <span className="font-bold">{COMPANY.phones[0].display}</span>
-                        <span className="block text-xs text-emerald-100/75">
-                          Alt: {COMPANY.phones[1].display}
-                        </span>
-                      </span>
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-gold-400 transition group-hover:translate-x-1" />
-                  </a>
+                  <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-400">
+                      <Mail className="h-4 w-4" />
+                      Direct Emails
+                    </div>
+                    <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                      {COMPANY.emails.map((e) => (
+                        <a
+                          key={e.display}
+                          href={`mailto:${e.display}?subject=${encodeURIComponent(
+                            "Import inquiry: machinery / electrical / construction materials"
+                          )}`}
+                          className="rounded-xl bg-forest-950/50 px-3 py-2 text-xs ring-1 ring-white/10 transition hover:ring-gold-400/50"
+                        >
+                          <span className="block text-[10px] font-bold uppercase text-gold-300/80">
+                            {e.primary ? "Primary" : "Alternative"}
+                          </span>
+                          <span className="mt-0.5 block truncate font-bold text-white">
+                            {e.display}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-400">
+                      <Phone className="h-4 w-4" />
+                      Telephone Lines
+                    </div>
+                    <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                      {COMPANY.phones.map((p) => (
+                        <a
+                          key={p.raw}
+                          href={`tel:${p.raw}`}
+                          className="rounded-xl bg-forest-950/50 px-3 py-2 text-xs ring-1 ring-white/10 transition hover:ring-gold-400/50"
+                        >
+                          <span className="block text-[10px] font-bold uppercase text-gold-300/80">
+                            {p.primary ? "Primary" : "Alternative"}
+                          </span>
+                          <span className="mt-0.5 block font-bold text-white">
+                            {p.display}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                   <a
                     href={inquiryLinks("an import supply request").whatsapp}
                     target="_blank"

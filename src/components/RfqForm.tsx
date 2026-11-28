@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Loader2, Mail, Send, MessageSquare } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronDown,
+  Loader2,
+  Mail,
+  MessageSquare,
+  Send,
+} from "lucide-react";
 import { COMMODITIES } from "@/data/products";
 import { COMPANY } from "@/data/company";
 
@@ -12,6 +19,8 @@ interface RfqFormProps {
 
 interface RfqSuccess {
   referenceId: string;
+  savedToDb: boolean;
+  emailSent: boolean;
   summary: {
     commodity: string;
     quantityMt: string;
@@ -20,24 +29,31 @@ interface RfqSuccess {
   };
 }
 
+const VOLUME_PRESETS = [
+  "1 x 20ft FCL (~22 MT)",
+  "2 x 20ft FCL (~45 MT)",
+  "100+ MT Contract",
+  "Sample / Trial",
+];
+
 export function RfqForm({
   defaultCommodity = "Ethiopian Red Kidney Beans",
   compact = false,
 }: RfqFormProps) {
   const [form, setForm] = useState({
-    companyName: "",
     contactName: "",
+    companyName: "",
     email: "",
     phone: "",
-    country: "",
     commodity: defaultCommodity,
-    quantityMt: "24 MT (1 x 20ft FCL)",
+    quantityMt: "1 x 20ft FCL (~22 MT)",
     incoterm: "FOB Djibouti",
     packaging: "50 kg PP Bags",
     destinationPort: "",
     notes: "",
   });
 
+  const [showShipping, setShowShipping] = useState(!compact);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<RfqSuccess | null>(null);
@@ -67,9 +83,8 @@ export function RfqForm({
   }
 
   const whatsappText = encodeURIComponent(
-    `Hello Green Power Export Team, I would like an export quotation for ${form.commodity} (${form.quantityMt}, ${form.incoterm}). Destination: ${form.destinationPort || "TBD"}.`
+    `Hello Green Power Team, I submitted RFQ ${result?.referenceId ?? ""} for ${form.commodity} (${form.quantityMt}, ${form.incoterm}). Destination: ${form.destinationPort || "TBD"}.`
   );
-
   const mailSubject = encodeURIComponent(
     `Trade Quotation Request: ${form.commodity} (${form.quantityMt})`
   );
@@ -84,7 +99,7 @@ export function RfqForm({
           <CheckCircle2 className="h-7 w-7" />
         </div>
         <h3 className="mt-4 text-2xl font-bold text-forest-950">
-          Trade Inquiry Received
+          Quotation Request Received
         </h3>
         <p className="mt-2 text-sm text-slate-600">
           Reference{" "}
@@ -99,8 +114,10 @@ export function RfqForm({
         </p>
         <p className="mt-2 text-sm text-slate-600">
           Our Addis Ababa trade desk will respond to{" "}
-          <span className="font-semibold">{result.summary.email}</span> with
-          pricing, specs, and dispatch schedule.
+          <span className="font-semibold text-forest-950">
+            {result.summary.email}
+          </span>{" "}
+          with pricing, specifications, and dispatch schedule.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -118,14 +135,14 @@ export function RfqForm({
             className="inline-flex items-center gap-2 rounded-xl border border-forest-900/20 bg-cream-100 px-5 py-2.5 text-sm font-semibold text-forest-900 transition hover:bg-cream-200"
           >
             <Mail className="h-4 w-4 text-gold-600" />
-            Send Copy via Email App
+            Open in Email App
           </a>
           <button
             type="button"
             onClick={() => setResult(null)}
             className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-cream-100"
           >
-            Submit Another Inquiry
+            New Inquiry
           </button>
         </div>
       </div>
@@ -137,17 +154,18 @@ export function RfqForm({
       onSubmit={handleSubmit}
       className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8"
     >
-      <div className="mb-6">
-        <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
-          Direct Buyer Desk
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
+            Quick Buyer Desk
+          </span>
+          <h3 className="mt-1 text-2xl font-bold text-forest-950">
+            Request Quotation (RFQ)
+          </h3>
+        </div>
+        <span className="rounded-full bg-cream-100 px-3 py-1 text-[11px] font-semibold text-forest-800">
+          Direct to Addis Ababa Desk
         </span>
-        <h3 className="mt-1 text-2xl font-bold text-forest-950">
-          Request Export Quotation (RFQ)
-        </h3>
-        <p className="mt-1 text-sm text-slate-600">
-          Receive FOB Djibouti / CIF pricing, current crop purity certificates,
-          and container loading schedules.
-        </p>
       </div>
 
       {error && (
@@ -173,19 +191,6 @@ export function RfqForm({
 
         <div>
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
-            Company / Importer Name
-          </label>
-          <input
-            type="text"
-            placeholder="Company Ltd."
-            value={form.companyName}
-            onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
-          />
-        </div>
-
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
             Business Email *
           </label>
           <input
@@ -194,6 +199,19 @@ export function RfqForm({
             placeholder="buyer@company.com"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
+            className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Company Name
+          </label>
+          <input
+            type="text"
+            placeholder="Company / Importer Ltd."
+            value={form.companyName}
+            onChange={(e) => setForm({ ...form, companyName: e.target.value })}
             className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
           />
         </div>
@@ -247,10 +265,28 @@ export function RfqForm({
           </select>
         </div>
 
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
-            Order Volume (MT)
-          </label>
+        <div className="sm:col-span-2">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+            <label className="text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Volume / Quantity
+            </label>
+            <div className="flex flex-wrap gap-1.5">
+              {VOLUME_PRESETS.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setForm({ ...form, quantityMt: preset })}
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
+                    form.quantityMt === preset
+                      ? "bg-forest-900 text-gold-300"
+                      : "bg-cream-100 text-forest-800 hover:bg-cream-200"
+                  }`}
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
+          </div>
           <input
             type="text"
             placeholder="e.g. 50 MT / 2 x 20ft FCL"
@@ -260,26 +296,45 @@ export function RfqForm({
           />
         </div>
 
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
-            Incoterms
-          </label>
-          <select
-            value={form.incoterm}
-            onChange={(e) => setForm({ ...form, incoterm: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+        {/* Shipping Toggle */}
+        <div className="sm:col-span-2">
+          <button
+            type="button"
+            onClick={() => setShowShipping((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-forest-800 hover:text-gold-600"
           >
-            <option value="FOB Djibouti">FOB Djibouti</option>
-            <option value="CIF Destination Port">CIF Destination Port</option>
-            <option value="CFR Destination Port">CFR Destination Port</option>
-          </select>
+            <ChevronDown
+              className={`h-4 w-4 transition ${showShipping ? "rotate-180" : ""}`}
+            />
+            {showShipping ? "Hide" : "Add"} Shipping, Packaging &amp; Port
+            Details (Optional)
+          </button>
         </div>
 
-        {!compact && (
+        {showShipping && (
           <>
             <div>
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
-                Packaging Preference
+                Incoterms
+              </label>
+              <select
+                value={form.incoterm}
+                onChange={(e) => setForm({ ...form, incoterm: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-forest-950 outline-none transition focus:border-forest-700 focus:bg-white focus:ring-2 focus:ring-forest-700/15"
+              >
+                <option value="FOB Djibouti">FOB Djibouti</option>
+                <option value="CIF Destination Port">
+                  CIF Destination Port
+                </option>
+                <option value="CFR Destination Port">
+                  CFR Destination Port
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+                Packaging
               </label>
               <select
                 value={form.packaging}
@@ -297,13 +352,13 @@ export function RfqForm({
               </select>
             </div>
 
-            <div>
+            <div className="sm:col-span-2">
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
                 Destination Port &amp; Country
               </label>
               <input
                 type="text"
-                placeholder="e.g. Jebel Ali, UAE / Hamburg, Germany"
+                placeholder="e.g. Jebel Ali, UAE / Hamburg, Germany / Mombasa, Kenya"
                 value={form.destinationPort}
                 onChange={(e) =>
                   setForm({ ...form, destinationPort: e.target.value })
@@ -316,7 +371,7 @@ export function RfqForm({
 
         <div className="sm:col-span-2">
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
-            Specifications / Inspection Notes
+            Specifications / Notes
           </label>
           <textarea
             rows={compact ? 2 : 3}
@@ -337,12 +392,12 @@ export function RfqForm({
           {submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Sending Inquiry...
+              Submitting Inquiry...
             </>
           ) : (
             <>
               <Send className="h-4 w-4 text-gold-400" />
-              Submit Export Inquiry
+              Send Quotation Request
             </>
           )}
         </button>
