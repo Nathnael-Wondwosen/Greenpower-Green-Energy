@@ -82,12 +82,17 @@ export default function ContactPage() {
               <h2 className="mt-3 text-base font-bold text-forest-950">
                 Email &amp; Port Dispatch
               </h2>
-              <a
-                href={`mailto:${COMPANY.email}`}
-                className="mt-1.5 block text-sm font-semibold text-forest-900 hover:text-gold-600"
-              >
-                {COMPANY.email}
-              </a>
+              <div className="mt-1.5 space-y-1">
+                {COMPANY.emails.map((e) => (
+                  <a
+                    key={e.display}
+                    href={`mailto:${e.display}`}
+                    className="block text-sm font-semibold text-forest-900 hover:text-gold-600"
+                  >
+                    {e.display}
+                  </a>
+                ))}
+              </div>
               <div className="mt-4 flex items-center gap-2 text-xs font-medium text-slate-500">
                 <Ship className="h-4 w-4 text-forest-700" />
                 {COMPANY.exportPort}

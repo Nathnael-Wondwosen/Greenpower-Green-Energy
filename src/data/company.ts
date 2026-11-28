@@ -13,6 +13,11 @@ export const COMPANY = {
     { display: "+251 97 075 7477", raw: "+251970757477", primary: false },
   ],
   email: "info@greenpowerge.com",
+  alternativeEmail: "gpg.energy2000@gmail.com",
+  emails: [
+    { display: "info@greenpowerge.com", primary: true },
+    { display: "gpg.energy2000@gmail.com", primary: false },
+  ],
   whatsapp: "251909230909",
   exportPort: "Port of Djibouti (FOB / CIF / CFR)",
   summary:

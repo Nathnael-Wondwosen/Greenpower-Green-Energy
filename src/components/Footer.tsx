@@ -145,15 +145,17 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-gold-400" />
-                <a
-                  href={`mailto:${COMPANY.email}`}
-                  className="transition hover:text-white"
-                >
-                  {COMPANY.email}
-                </a>
-              </li>
+              {COMPANY.emails.map((e) => (
+                <li key={e.display} className="flex items-center gap-2.5">
+                  <Mail className="h-4 w-4 shrink-0 text-gold-400" />
+                  <a
+                    href={`mailto:${e.display}`}
+                    className="transition hover:text-white"
+                  >
+                    {e.display}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

@@ -107,96 +107,44 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 2. COMPANY OVERVIEW & OFFICIAL CORPORATE CARD */}
+      {/* 2. COMPANY OVERVIEW & OFFICIAL CORPORATE CARDS */}
       <section className="mx-auto max-w-[1480px] px-4 pb-20 pt-16 sm:px-6 lg:px-10 xl:px-12">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-7">
-            <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
-              Established &amp; Well-Organized Partner
-            </span>
-            <h2 className="font-serif text-3xl font-bold text-forest-950 sm:text-4xl">
-              Built on Agricultural Depth, Technical Discipline &amp; Long-Term
-              Global Trade
-            </h2>
-            <p className="text-sm leading-relaxed text-slate-700 sm:text-justify sm:text-base">
-              Headquartered in Kazanchis, Addis Ababa,{" "}
-              <strong>{COMPANY.legalName}</strong> operates with an integrated
-              structure designed for international buyers who demand reliability
-              at scale. Our primary international export focus centers on{" "}
-              <strong>
-                Red Kidney Beans, Non-GMO Soybeans, and Ethiopia&apos;s finest
-                Oilseeds
-              </strong>{" "}
-              (White and Black Sesame, Niger Seed/Noug, Flaxseed, and
-              Groundnuts), complemented by pulses and cereals, coffee and tea,
-              pepper and spices, frankincense and natural gums, and fresh
-              produce, cut flowers and plant seeds.
-            </p>
-            <p className="text-sm leading-relaxed text-slate-700 sm:text-justify sm:text-base">
-              Alongside our export operations, our import division sources
-              industrial, agricultural and construction machinery, electrical
-              equipment and appliances, and metal and non-metal construction
-              materials, while our engineering team supplies and installs
-              solar and water-pumping systems and delivers water works. This dual
-              strength reflects an organization with deep operational roots,
-              compliant logistics, and a commitment to long-term partnerships.
-            </p>
-
-            {/* Organized Service List */}
-            <div className="rounded-2xl border border-forest-900/10 bg-white p-5 shadow-sm sm:p-6">
-              <div className="text-xs font-bold uppercase tracking-widest text-gold-600">
-                Core Business Activities
-              </div>
-              <ul className="mt-3.5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-                {[
-                  "International Import & Export Trade",
-                  "Process & Export All Types of Oilseeds",
-                  "Process & Export Pulses & Spices",
-                  "Export Frankincense, Coffee & Natural Gums",
-                  "Import Electro-Mechanical Equipment (Solars & Water Pumps)",
-                  "Water Works, Pump Supply & Solarization Installation",
-                ].map((service) => (
-                  <li
-                    key={service}
-                    className="flex items-start gap-2.5 text-sm font-medium leading-snug text-forest-950"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
-                    <span>{service}</span>
-                  </li>
-                ))}
-              </ul>
+        <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="flex flex-col justify-between space-y-5 lg:col-span-7">
+            <div className="space-y-5">
+              <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
+                Established &amp; Well-Organized Partner
+              </span>
+              <h2 className="font-serif text-3xl font-bold text-forest-950 sm:text-4xl">
+                Built on Agricultural Depth, Technical Discipline &amp; Long-Term
+                Global Trade
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-700 sm:text-justify sm:text-base">
+                Headquartered in Kazanchis, Addis Ababa,{" "}
+                <strong>{COMPANY.legalName}</strong> operates with an integrated
+                structure designed for international buyers who demand reliability
+                at scale. Our primary international export focus centers on{" "}
+                <strong>
+                  Red Kidney Beans, Non-GMO Soybeans, and Ethiopia&apos;s finest
+                  Oilseeds
+                </strong>{" "}
+                (White and Black Sesame, Niger Seed/Noug, Flaxseed, and
+                Groundnuts), complemented by pulses and cereals, coffee and tea,
+                pepper and spices, frankincense and natural gums, and fresh
+                produce, cut flowers and plant seeds.
+              </p>
+              <p className="text-sm leading-relaxed text-slate-700 sm:text-justify sm:text-base">
+                Alongside our export operations, our import division sources
+                industrial, agricultural and construction machinery, electrical
+                equipment and appliances, and metal and non-metal construction
+                materials, while our engineering team supplies and installs
+                solar and water-pumping systems and delivers water works. This dual
+                strength reflects an organization with deep operational roots,
+                compliant logistics, and a commitment to long-term partnerships.
+              </p>
             </div>
 
-            {/* Quick Verified Office Strip */}
-            <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-3">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
-                <div className="text-xs">
-                  <div className="font-bold text-forest-950">Head Office</div>
-                  <div className="mt-0.5 text-slate-600">
-                    Kazanchis, Zewditu St, Galaxy Finishing Mall #310
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
-                <div className="text-xs">
-                  <div className="font-bold text-forest-950">Direct Line</div>
-                  <div className="mt-0.5 text-slate-600">
-                    {COMPANY.phones[0].display}
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
-                <div className="text-xs">
-                  <div className="font-bold text-forest-950">Trade Email</div>
-                  <div className="mt-0.5 text-slate-600">{COMPANY.email}</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/products"
                 className="inline-flex items-center gap-2 rounded-xl bg-forest-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-forest-800"
@@ -213,24 +161,117 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Official Corporate Card Showcase */}
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border border-gold-500/35 bg-forest-950 p-4 shadow-xl">
-              <div className="relative aspect-[1024/686] w-full overflow-hidden rounded-2xl bg-white ring-1 ring-gold-400/25">
-                <Image
-                  src="/images/company-card.webp"
-                  alt="Green Power Global Energy and Construction PLC — Official Corporate Profile Card"
-                  fill
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="object-contain"
-                />
+          {/* Organized Service List */}
+          <div className="flex flex-col justify-center rounded-3xl border border-forest-900/10 bg-white p-6 shadow-sm sm:p-8 lg:col-span-5">
+            <div className="text-xs font-bold uppercase tracking-widest text-gold-600">
+              Core Business Activities
+            </div>
+            <h3 className="mt-1 font-serif text-xl font-bold text-forest-950">
+              Integrated Export, Import &amp; Energy Scope
+            </h3>
+            <ul className="mt-5 space-y-3.5">
+              {[
+                "International Import & Export Trade",
+                "Process & Export All Types of Oilseeds",
+                "Process & Export Pulses & Spices",
+                "Export Frankincense, Coffee & Natural Gums",
+                "Import Electro-Mechanical Equipment (Solars & Water Pumps)",
+                "Water Works, Pump Supply & Solarization Installation",
+              ].map((service) => (
+                <li
+                  key={service}
+                  className="flex items-start gap-3 rounded-xl bg-cream-50/80 px-3.5 py-2.5 text-sm font-medium leading-snug text-forest-950"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
+                  <span>{service}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Quick Verified Office Strip */}
+        <div className="mt-8 grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-3 md:p-6">
+          <div className="flex items-start gap-3">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
+            <div className="text-xs sm:text-sm">
+              <div className="font-bold text-forest-950">Head Office</div>
+              <div className="mt-1 text-slate-600">
+                Kazanchis, Zewditu St, Galaxy Finishing Mall, Office No. 310
               </div>
-              <div className="mt-4 flex items-center justify-between px-2 pb-1 text-xs text-emerald-100/85">
-                <span className="font-semibold text-gold-300">
-                  {COMPANY.legalName}
-                </span>
-                <span>Addis Ababa, Ethiopia</span>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
+            <div className="text-xs sm:text-sm">
+              <div className="font-bold text-forest-950">Direct Lines</div>
+              <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-slate-600">
+                {COMPANY.phones.map((p) => (
+                  <a
+                    key={p.raw}
+                    href={`tel:${p.raw}`}
+                    className="font-medium hover:text-forest-900"
+                  >
+                    {p.display}
+                  </a>
+                ))}
               </div>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
+            <div className="text-xs sm:text-sm">
+              <div className="font-bold text-forest-950">Trade Emails</div>
+              <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-slate-600">
+                {COMPANY.emails.map((e) => (
+                  <a
+                    key={e.display}
+                    href={`mailto:${e.display}`}
+                    className="break-all font-medium hover:text-forest-900"
+                  >
+                    {e.display}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Official Corporate & Services Cards Side-by-Side */}
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="overflow-hidden rounded-3xl border border-gold-500/35 bg-forest-950 p-4 shadow-xl">
+            <div className="relative aspect-[1024/686] w-full overflow-hidden rounded-2xl bg-white ring-1 ring-gold-400/25">
+              <Image
+                src="/images/company-card.webp"
+                alt="Green Power Global Energy and Construction PLC — Official Corporate Profile Card"
+                fill
+                sizes="(min-width: 768px) 48vw, 100vw"
+                className="object-contain"
+              />
+            </div>
+            <div className="mt-3.5 flex items-center justify-between px-2 pb-0.5 text-xs text-emerald-100/85">
+              <span className="font-semibold text-gold-300">
+                {COMPANY.legalName}
+              </span>
+              <span>Addis Ababa, Ethiopia</span>
+            </div>
+          </div>
+
+          <div className="overflow-hidden rounded-3xl border border-gold-500/35 bg-forest-950 p-4 shadow-xl">
+            <div className="relative aspect-[1024/686] w-full overflow-hidden rounded-2xl bg-forest-950 ring-1 ring-gold-400/25">
+              <Image
+                src="/images/services-card.webp"
+                alt="Green Power Global Energy and Construction PLC — Official Services List"
+                fill
+                sizes="(min-width: 768px) 48vw, 100vw"
+                className="object-contain"
+              />
+            </div>
+            <div className="mt-3.5 flex items-center justify-between px-2 pb-0.5 text-xs text-emerald-100/85">
+              <span className="font-semibold text-gold-300">
+                Official Service Mandate
+              </span>
+              <span>Import • Process • Export • Energy</span>
             </div>
           </div>
         </div>

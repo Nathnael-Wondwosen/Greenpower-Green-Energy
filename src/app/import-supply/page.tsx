@@ -408,6 +408,9 @@ export default function ImportSupplyPage() {
                       <span>
                         <span className="block text-xs text-emerald-100/60">Email</span>
                         <span className="font-bold">{COMPANY.email}</span>
+                        <span className="block text-xs text-emerald-100/75">
+                          Alt: {COMPANY.alternativeEmail}
+                        </span>
                       </span>
                     </span>
                     <ArrowRight className="h-4 w-4 text-gold-400 transition group-hover:translate-x-1" />
@@ -421,6 +424,9 @@ export default function ImportSupplyPage() {
                       <span>
                         <span className="block text-xs text-emerald-100/60">Phone</span>
                         <span className="font-bold">{COMPANY.phones[0].display}</span>
+                        <span className="block text-xs text-emerald-100/75">
+                          Alt: {COMPANY.phones[1].display}
+                        </span>
                       </span>
                     </span>
                     <ArrowRight className="h-4 w-4 text-gold-400 transition group-hover:translate-x-1" />

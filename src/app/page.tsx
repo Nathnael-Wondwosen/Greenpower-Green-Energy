@@ -205,14 +205,19 @@ export default function HomePage() {
                   </div>
                   <div>
                     <div className="text-xs font-bold uppercase tracking-wider text-gold-300">
-                      Official Export Email
+                      Official Export Emails
                     </div>
-                    <a
-                      href={`mailto:${COMPANY.email}`}
-                      className="mt-1 block text-sm text-emerald-50/90 transition hover:text-gold-400"
-                    >
-                      {COMPANY.email}
-                    </a>
+                    <div className="mt-1 flex flex-col gap-1 text-sm">
+                      {COMPANY.emails.map((e) => (
+                        <a
+                          key={e.display}
+                          href={`mailto:${e.display}`}
+                          className="text-emerald-50/90 transition hover:text-gold-400"
+                        >
+                          {e.display}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
