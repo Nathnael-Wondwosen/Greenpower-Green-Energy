@@ -107,8 +107,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 2. COMPANY OVERVIEW & OFFICIAL SERVICES CARD */}
-      <section className="mx-auto max-w-[1480px] px-4 pt-16 sm:px-6 lg:px-10 xl:px-12">
+      {/* 2. COMPANY OVERVIEW & OFFICIAL CORPORATE CARD */}
+      <section className="mx-auto max-w-[1480px] px-4 pb-20 pt-16 sm:px-6 lg:px-10 xl:px-12">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
             <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
@@ -236,11 +236,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* LICENSED TRADE SCOPE */}
-      <LicensedScope className="mt-20" />
-
       {/* 3. VISION, MISSION & CORE VALUES */}
-      <section className="border-b border-cream-200 bg-white py-20">
+      <section className="border-t border-cream-200 bg-white py-20">
         <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-10 xl:px-12">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
@@ -320,7 +317,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. ENGINEERING & TURNKEY EXECUTION */}
+      {/* 4. LICENSED TRADE SCOPE */}
+      <LicensedScope />
+
+      {/* 5. ENGINEERING & TURNKEY EXECUTION */}
       <section className="mx-auto max-w-[1480px] px-4 pt-20 sm:px-6 lg:px-10 xl:px-12">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
