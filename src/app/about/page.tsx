@@ -112,14 +112,14 @@ export default function AboutPage() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
             <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
-              Established &amp; Well-Organized Partner
+              Established 2 Years Ago &amp; Well-Organized Partner
             </span>
             <h2 className="font-serif text-3xl font-bold text-forest-950 sm:text-4xl">
               Built on Agricultural Depth, Technical Discipline &amp; Long-Term
               Global Trade
             </h2>
             <p className="text-sm leading-relaxed text-slate-700 sm:text-justify sm:text-base">
-              Headquartered in Kazanchis, Addis Ababa,{" "}
+               Established two years ago and headquartered in Kazanchis, Addis Ababa,{" "}
               <strong>{COMPANY.legalName}</strong> operates with an integrated
               structure designed for international buyers who demand reliability
               at scale. Our primary international export focus centers on{" "}
