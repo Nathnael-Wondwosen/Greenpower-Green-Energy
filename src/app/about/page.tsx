@@ -119,8 +119,8 @@ export default function AboutPage() {
               Global Trade
             </h2>
             <p className="text-sm leading-relaxed text-slate-700 sm:text-justify sm:text-base">
-              Headquartered in Kazanchis, Addis Ababa. {" "}
-              <strong>{COMPANY.legalName}</strong> Experineced for more than 2 years, operates with an integrated
+              Established over 2 years ago, Headquartered in Kazanchis, Addis Ababa. {" "}
+              <strong>{COMPANY.legalName}</strong> brings years of dedicated trade experience, operates with an integrated
               structure designed for international buyers who demand reliability
               at scale. Our primary international export focus centers on{" "}
               <strong>
